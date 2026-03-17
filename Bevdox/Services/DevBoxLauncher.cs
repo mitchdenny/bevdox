@@ -35,9 +35,20 @@ public sealed class DevBoxLauncher(IAuthService auth) : IDevBoxLauncher
         var json = await response.Content.ReadAsStringAsync(ct);
         using var doc = JsonDocument.Parse(json);
 
-        // Prefer rdpConnectionUrl (ms-avd protocol) over webUrl (browser)
-        var connectionUrl = (doc.RootElement.TryGetProperty("rdpConnectionUrl", out var rdp) ? rdp.GetString() : null)
-            ?? throw new InvalidOperationException("Remote connection URL not available.");
+        string connectionUrl;
+
+        if (OperatingSystem.IsLinux())
+        {
+            // Linux doesn't support ms-avd:// protocol — open the browser-based connection instead
+            connectionUrl = (doc.RootElement.TryGetProperty("webUrl", out var web) ? web.GetString() : null)
+                ?? throw new InvalidOperationException("Browser connection URL not available.");
+        }
+        else
+        {
+            // Windows/macOS: use ms-avd:// RDP protocol
+            connectionUrl = (doc.RootElement.TryGetProperty("rdpConnectionUrl", out var rdp) ? rdp.GetString() : null)
+                ?? throw new InvalidOperationException("Remote connection URL not available.");
+        }
 
         Console.WriteLine($"Launching {instance.EffectiveName}...");
         Process.Start(new ProcessStartInfo(connectionUrl) { UseShellExecute = true });
