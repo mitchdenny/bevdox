@@ -61,7 +61,7 @@ public sealed class BevdoxApp
             outer.Text(""),
             outer.Text(BuildStatusText()),
             outer.Text(""),
-            BuildTable(outer).FillHeight(),
+            BuildTable(outer).Fill(),
             outer.Text(""),
             outer.InfoBar([
                 "↑↓", "Navigate",
