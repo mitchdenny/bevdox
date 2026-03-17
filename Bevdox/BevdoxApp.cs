@@ -61,7 +61,7 @@ public sealed class BevdoxApp
             outer.Text(""),
             outer.Text(BuildStatusText()),
             outer.Text(""),
-            BuildTable(outer),
+            BuildTable(outer).FillHeight(),
             outer.Text(""),
             outer.InfoBar([
                 "↑↓", "Navigate",
@@ -69,7 +69,7 @@ public sealed class BevdoxApp
                 "R", "Reload",
                 "Q", "Quit"
             ])
-        ]).WithInputBindings(bindings =>
+        ]).Fill().WithInputBindings(bindings =>
         {
             bindings.Key(Hex1bKey.Q).Global()
                 .Action(_ => _app?.RequestStop(), "Quit");
