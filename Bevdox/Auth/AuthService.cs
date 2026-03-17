@@ -3,7 +3,7 @@ using Azure.Identity;
 
 namespace Bevdox.Auth;
 
-public sealed class AuthService
+public sealed class AuthService : IAuthService
 {
     private readonly TokenCredential _credential;
 

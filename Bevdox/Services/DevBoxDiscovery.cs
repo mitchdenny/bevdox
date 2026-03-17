@@ -6,7 +6,7 @@ using Bevdox.Models;
 
 namespace Bevdox.Services;
 
-public sealed class DevBoxDiscovery(AuthService auth)
+public sealed class DevBoxDiscovery(IAuthService auth) : IDevBoxDiscovery
 {
     private const string ArgEndpoint = "https://management.azure.com/providers/Microsoft.ResourceGraph/resources?api-version=2022-10-01";
 

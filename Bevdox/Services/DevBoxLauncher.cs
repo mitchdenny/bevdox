@@ -6,7 +6,7 @@ using Bevdox.Models;
 
 namespace Bevdox.Services;
 
-public sealed class DevBoxLauncher(AuthService auth)
+public sealed class DevBoxLauncher(IAuthService auth) : IDevBoxLauncher
 {
     private static readonly HttpClient Http = new();
 

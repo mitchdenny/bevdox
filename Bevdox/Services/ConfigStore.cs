@@ -3,7 +3,7 @@ using Bevdox.Models;
 
 namespace Bevdox.Services;
 
-public sealed class ConfigStore
+public sealed class ConfigStore : IConfigStore
 {
     private const string ConfigDir = ".config";
     private const string ConfigFileName = "bevdox";
