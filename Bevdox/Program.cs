@@ -17,6 +17,7 @@ using var host = builder.Build();
 var bevdoxApp = host.Services.GetRequiredService<BevdoxApp>();
 
 await using var terminal = Hex1bTerminal.CreateBuilder()
+    .WithMouse()
     .WithHex1bApp((app, options) =>
     {
         _ = bevdoxApp.InitializeAsync(app, default);
